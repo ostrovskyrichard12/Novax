@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Novax | Digital Platform Architecture</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%230071e3'/></svg>">
+  
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+    }
+    .apple-blur {
+      backdrop-filter: blur(40px) saturate(220%);
+      -webkit-backdrop-filter: blur(40px) saturate(220%);
+    }
+    .text-gradient {
+      background: linear-gradient(135deg, #1d1d1f 0%, #6e6e73 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .dark .text-gradient {
+      background: linear-gradient(135deg, #ffffff 0%, #a1a1a6 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-glow {
+      position: relative;
+    }
+    .hero-glow::after {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 50%;
+      background: radial-gradient(circle, rgba(0,113,227,0.06) 0%, transparent 70%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.1); border-radius: 99px; }
+    .dark ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); }
+  </style>
+</head>
+<body 
+  x-data="{ 
+    darkMode: false, 
+    activePage: 'home',
+    cookiesAccepted: localStorage.getItem('novax_cookies_accepted') === 'true',
+    isLoaded: false,
+
+    product: { 
+      id: '1', 
+      title: 'Basic Website', 
+      tagline: 'Clean, foundational digital presence engineered for essential online visibility.', 
+      price: 250.00, 
+      img1: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1200', 
+      img2: 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&q=80&w=1200', 
+      desc: 'A clean, semantic, and highly optimized digital foundation. Features lightning-fast responsive load times, custom structured layouts, semantic markups, and edge cloud CDN deployment readiness tailored exactly to your objective guidelines.' 
+    },
+
+    init() {
+      setTimeout(() => { this.isLoaded = true; }, 100);
+    },
+
+    acceptCookies() {
+      localStorage.setItem('novax_cookies_accepted', 'true');
+      this.cookiesAccepted = true;
+    },
+
+    redirectToCheckout() {
+      window.open('https://docs.google.com/forms/d/e/1FAIpQLSfs6xrvuOg0UYLvJbQiXK0yRDNR4qUW9-HgrygriFQG6_9dQQ/viewform', '_blank');
+    }
+  }"
+  :class="darkMode ? 'dark bg-[#000000] text-[#f5f5f7]' : 'light bg-[#f5f5f7] text-[#1d1d1f]'"
+  class="antialiased transition-colors duration-500 selection:bg-[#0071e3] selection:text-white"
+>
+
+  <header class="fixed top-0 left-0 w-full z-50 border-b apple-blur transition-all duration-700 text-xs font-normal"
+          :class="[
+            darkMode ? 'bg-[#000000]/75 border-[#1c1c1e]' : 'bg-[#f5f5f7]/75 border-[#d2d2d7]',
+            isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-4'
+          ]">
+    <div class="max-w-6xl mx-auto px-8 h-16 flex items-center justify-between">
+      <button @click="activePage = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})" class="font-bold tracking-tight text-base cursor-pointer hover:opacity-80 transition-opacity uppercase text-neutral-900 dark:text-white">
+        Novax
+      </button>
+      
+      <nav class="hidden md:flex space-x-12 text-[13px] font-medium tracking-tight">
+        <button @click="activePage = 'home'; window.scrollTo({top: 0, behavior: 'smooth'})" :class="activePage === 'home' ? 'text-[#0071e3]' : 'text-[#86868b] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7]'" class="transition-colors cursor-pointer">Homepage</button>
+        <button @click="activePage = 'configure'; window.scrollTo({top: 0, behavior: 'smooth'})" :class="activePage === 'configure' ? 'text-[#0071e3]' : 'text-[#86868b] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7]'" class="transition-colors cursor-pointer">Shop Our Products</button>
+        <button @click="activePage = 'about'; window.scrollTo({top: 0, behavior: 'smooth'})" :class="activePage === 'about' ? 'text-[#0071e3]' : 'text-[#86868b] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7]'" class="transition-colors cursor-pointer">The Studio</button>
+      </nav>
+
+      <div class="flex items-center text-[12px]">
+        <button @click="darkMode = !darkMode" class="text-[#86868b] dark:text-[#a1a1a6] hover:text-[#1d1d1f] dark:hover:text-[#f5f5f7] transition-opacity cursor-pointer font-medium tracking-wide bg-neutral-100 dark:bg-neutral-950 px-3 py-1.5 rounded-md border border-neutral-200 dark:border-neutral-800">
+          <span x-text="darkMode ? 'Light Look' : 'Dark Look'"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-16 min-h-screen">
+    
+    <template x-if="activePage === 'home'">
+      <div class="space-y-24 p-4 max-w-7xl mx-auto hero-glow">
+        
+        <section class="relative w-full rounded-[32px] overflow-hidden flex flex-col items-center justify-center py-32 px-8 text-center border transition-all duration-1000 shadow-2xl"
+                 :class="[
+                   darkMode ? 'bg-gradient-to-b from-[#0a0a0b] to-[#121214] border-[#222225]' : 'bg-gradient-to-b from-white to-neutral-50 border-neutral-200/80',
+                   isLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-[0.97]'
+                 ]">
+          
+          <div class="relative z-20 max-w-4xl mx-auto space-y-6">
+            <div :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
+                 class="inline-flex items-center space-x-2 bg-neutral-100 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-full px-4 py-1.5 text-[11px] font-semibold tracking-wider text-[#0071e3] uppercase transition-all duration-700 delay-100">
+              <span>Studio Manifest 2026</span>
+            </div>
+
+            <h2 :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                class="text-5xl md:text-8xl font-bold tracking-tighter text-gradient leading-[0.95] transition-all duration-700 delay-200">
+              We engineer digital authority.
+            </h2>
+
+            <p :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+               class="text-xl md:text-2xl font-light text-[#86868b] dark:text-[#a1a1a6] max-w-2xl mx-auto leading-relaxed transition-all duration-700 delay-300">
+              One singular engineering focus. Crafting pristine web architectures designed completely without limits.
+            </p>
+
+            <div :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'"
+                 class="flex justify-center items-center space-x-6 pt-6 text-[13px] transition-all duration-700 delay-400">
+              <button @click="activePage = 'configure'" class="bg-[#0071e3] text-white px-8 py-3 rounded-md font-semibold hover:bg-[#0077ed] transition-all cursor-pointer shadow-md shadow-[#0071e3]/20 hover:scale-101">
+                Shop Our Products
+              </button>
+              <button @click="activePage = 'about'" class="text-neutral-800 dark:text-[#2997ff] font-semibold hover:underline flex items-center cursor-pointer tracking-tight">
+                Review Studio Guidelines &nbsp;&rarr;
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section :class="isLoaded ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'"
+                 class="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-6 px-4 transition-all duration-700 delay-500">
+          <div class="p-6 rounded-2xl border text-center space-y-1 transition-all" :class="darkMode ? 'bg-neutral-950/40 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'">
+            <div class="text-xs font-bold text-[#86868b] uppercase tracking-widest">Lighthouse Rank</div>
+            <div class="text-4xl font-extrabold text-[#34c759] tracking-tight">100%</div>
+            <p class="text-[11px] text-neutral-400">Flawless architectural core optimization vectors.</p>
+          </div>
+          <div class="p-6 rounded-2xl border text-center space-y-1 transition-all" :class="darkMode ? 'bg-neutral-950/40 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'">
+            <div class="text-xs font-bold text-[#86868b] uppercase tracking-widest">Time to First Byte</div>
+            <div class="text-4xl font-extrabold text-[#0071e3] tracking-tight">&lt; 14ms</div>
+            <p class="text-[11px] text-neutral-400">Edge content cloud content routing acceleration.</p>
+          </div>
+          <div class="p-6 rounded-2xl border text-center space-y-1 transition-all" :class="darkMode ? 'bg-neutral-950/40 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'">
+            <div class="text-xs font-bold text-[#86868b] uppercase tracking-widest">Server SLA Uptime</div>
+            <div class="text-4xl font-extrabold text-gradient tracking-tight">99.99%</div>
+            <p class="text-[11px] text-neutral-400">Decoupled framework infrastructure security.</p>
+          </div>
+        </section>
+
+        <section class="max-w-5xl mx-auto px-4 space-y-16">
+          <div class="text-center space-y-4">
+            <h3 class="text-3xl md:text-4xl font-bold tracking-tight text-gradient">Engineered to Execute</h3>
+            <p class="text-sm md:text-base text-[#86868b] dark:text-[#a1a1a6] max-w-xl mx-auto">We do not customize templates. We build custom-tailored digital ecosystems that secure conversion velocity.</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-6">
+              <div class="space-y-2">
+                <span class="text-[#0071e3] text-xs font-bold uppercase tracking-wider">Uncompromised Speed</span>
+                <h4 class="text-2xl font-bold tracking-tight">Static Edge Routing Architecture</h4>
+              </div>
+              <p class="text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed text-justify">
+                By compiling clean semantic markup without legacy server dependencies or database runtimes, your site achieves global rendering metrics in milliseconds. Maximum technical structural compliance ensures zero bounce rates and flawless client pathways.
+              </p>
+            </div>
+            <div class="aspect-video rounded-2xl overflow-hidden border shadow-md bg-neutral-900 border-neutral-800">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </template>
+
+    <template x-if="activePage === 'configure'">
+      <div class="p-6 max-w-6xl mx-auto space-y-12 mt-4">
+        
+        <div class="text-center max-w-3xl mx-auto space-y-3 py-4">
+          <span class="text-xs font-bold tracking-wider text-[#0071e3] uppercase bg-[#0071e3]/5 border border-[#0071e3]/15 px-3 py-1 rounded">Architectural Workspace Hub</span>
+          <h1 class="text-4xl md:text-5xl font-bold tracking-tighter text-gradient">Shop Our Products</h1>
+          <p class="text-sm text-[#86868b] dark:text-[#a1a1a6]">Review architectural options and select your workspace core parameters prior to checking out.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div class="lg:col-span-7 space-y-6" x-data="{ currentImg: product.img1 }">
+            <div class="aspect-[16/10] overflow-hidden rounded-2xl border shadow-inner transition-colors duration-500 bg-neutral-900"
+                 :class="darkMode ? 'border-neutral-800' : 'border-neutral-200'">
+              <img :src="currentImg" class="w-full h-full object-cover">
+            </div>
+            <div class="flex space-x-3">
+              <button @click="currentImg = product.img1" :class="currentImg === product.img1 ? 'border-[#0071e3] ring-2 ring-[#0071e3]/20' : 'border-neutral-300 dark:border-neutral-800'" class="w-24 h-16 overflow-hidden rounded-md border cursor-pointer bg-neutral-950">
+                <img :src="product.img1" class="w-full h-full object-cover">
+              </button>
+              <button @click="currentImg = product.img2" :class="currentImg === product.img2 ? 'border-[#0071e3] ring-2 ring-[#0071e3]/20' : 'border-neutral-300 dark:border-neutral-800'" class="w-24 h-16 overflow-hidden rounded-md border cursor-pointer bg-neutral-950">
+                <img :src="product.img2" class="w-full h-full object-cover">
+              </button>
+            </div>
+            <div class="pt-4 space-y-2">
+              <h4 class="text-xs font-bold text-[#86868b] uppercase tracking-wider">System Overview Specifications</h4>
+              <p class="text-xs text-[#86868b] dark:text-[#a1a1a6] leading-relaxed text-justify" x-text="product.desc"></p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-8">
+            <div class="space-y-2">
+              <span class="text-xs font-bold text-neutral-400 uppercase tracking-wider">Asset Valuation Pricing</span>
+              <h2 class="text-2xl font-bold tracking-tight" x-text="product.title"></h2>
+              <div class="text-4xl font-bold tracking-tight pt-2 text-gradient" x-text="'€' + product.price.toLocaleString()"></div>
+            </div>
+
+            <div class="border-t border-neutral-200 dark:border-neutral-800 pt-6">
+              <p class="text-xs text-[#86868b] dark:text-[#a1a1a6] leading-relaxed">
+                This asset distribution pack delivers clean production layouts compiled directly without framework overhead. Click below to continue directly to your configuration layout worksheet options.
+              </p>
+            </div>
+            <button @click="redirectToCheckout()" class="w-full bg-[#0071e3] text-white py-4 rounded-md text-xs font-bold uppercase tracking-wider hover:bg-[#0077ed] transition-all cursor-pointer shadow-md shadow-[#0071e3]/20">
+              Proceed to Checkout &nbsp;&rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </template>
+
+    <template x-if="activePage === 'about'">
+      <div class="max-w-6xl mx-auto px-6 py-16 space-y-20">
+        
+        <section class="text-center max-w-3xl mx-auto space-y-6">
+          <span class="text-xs font-bold text-[#0071e3] tracking-wider uppercase bg-[#0071e3]/5 px-3 py-1 rounded border border-[#0071e3]/15">Operational Credo</span>
+          <h1 class="text-4xl md:text-6xl font-bold tracking-tight text-gradient">Stripped of legacy noise.<br>Engineered for speed.</h1>
+          <p class="text-sm md:text-base text-[#86868b] dark:text-[#a1a1a6] leading-relaxed">
+            Novax objects completely to modern, sluggish template systems, drag-and-drop page architectures, and heavy framework dependencies that degrade corporate interface assets.
+          </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center border-t border-neutral-200 dark:border-neutral-800 pt-16">
+          <div class="space-y-6">
+            <h2 class="text-2xl md:text-3xl font-bold tracking-tight">The Pure-Code Philosophy</h2>
+            <p class="text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed text-justify">
+              We approach the web not as canvas painting, but as strict digital engineering. Every line of markup, structural layout element, and optimization script is handmade to guarantee maximum render speed and robust uptime consistency.
+            </p>
+            <p class="text-sm text-[#86868b] dark:text-[#a1a1a6] leading-relaxed text-justify">
+              By deploying completely decoupled assets straight to edge content networks, your enterprise platform steps completely away from vulnerability patches and database bottleneck speeds.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="aspect-square rounded-2xl overflow-hidden border bg-neutral-900 border-neutral-800 shadow-lg">
+              <img src="https://images.unsplash.com/photo-1605379399642-870262d3d051?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover object-center transition-all duration-700">
+            </div>
+            <div class="aspect-square rounded-2xl overflow-hidden border bg-neutral-900 border-neutral-800 shadow-lg mt-6">
+              <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&q=80&w=600" class="w-full h-full object-cover object-center transition-all duration-700">
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-8 border-t border-neutral-200 dark:border-neutral-800 pt-16">
+          <div class="text-center space-y-2">
+            <h3 class="text-xl md:text-2xl font-bold tracking-tight">Studio Operational Architecture Map</h3>
+            <p class="text-xs text-[#86868b] dark:text-[#a1a1a6]">A structured conceptual breakdown of our interface distribution layout pipeline.</p>
+          </div>
+          
+          <div class="p-8 rounded-2xl border flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden bg-radial from-neutral-950 to-black border-neutral-800"
+               :class="darkMode ? 'bg-neutral-950/60 border-neutral-800' : 'bg-white border-neutral-200 shadow-sm'">
+            
+            <div class="z-10 bg-[#0071e3] text-white px-6 py-4 rounded-xl font-bold text-sm shadow-lg tracking-tight text-center w-full md:w-auto">
+              NOVAX CORE<br><span class="text-[10px] font-mono font-normal tracking-widest opacity-80">PIPELINE ENGINE</span>
+            </div>
+
+            <div class="hidden md:block absolute inset-x-0 top-1/2 h-[2px] bg-gradient-to-r from-transparent via-[#0071e3]/30 to-transparent z-0"></div>
+
+            <div class="z-10 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full md:w-3/5">
+              <div class="p-4 rounded-xl border text-center space-y-2 bg-black border-neutral-800">
+                <div class="text-[#0071e3] text-xs font-bold uppercase tracking-wider">01. Compilation</div>
+                <p class="text-[11px] text-neutral-400">Semantic raw code production completely clean of content system runtimes.</p>
+              </div>
+              <div class="p-4 rounded-xl border text-center space-y-2 bg-black border-neutral-800">
+                <div class="text-[#2997ff] text-xs font-bold uppercase tracking-wider">02. Optimization</div>
+                <p class="text-[11px] text-neutral-400">Asset compression protocols ensuring zero load latency across devices.</p>
+              </div>
+              <div class="p-4 rounded-xl border text-center space-y-2 bg-black border-neutral-800">
+                <div class="text-[#51b6ff] text-xs font-bold uppercase tracking-wider">03. Edge Distribution</div>
+                <p class="text-[11px] text-neutral-400">Global global caching mirror routing ensuring extreme infrastructure safety.</p>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <section class="p-8 rounded-3xl border text-center space-y-4 max-w-4xl mx-auto bg-gradient-to-b from-neutral-900/40 to-neutral-950/80 border-neutral-800">
+          <h3 class="text-xl font-bold tracking-tight">Ready to activate your architectural node?</h3>
+          <p class="text-xs text-neutral-400 max-w-md mx-auto">Skip the generic site patterns. Deploy a verified, speed-maximized foundation built entirely for digital clarity.</p>
+          <div class="pt-2">
+            <button @click="activePage = 'configure'" class="bg-[#0071e3] text-white text-xs font-bold uppercase tracking-wider px-6 py-3 rounded-md hover:bg-[#0077ed] transition-all cursor-pointer">
+              Shop Our Products
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </template>
+
+  </main>
+
+  <div x-show="!cookiesAccepted" 
+       x-transition:enter="transition ease-out duration-300"
+       x-transition:enter-start="opacity-0 translate-y-8 scale-95"
+       x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+       x-transition:leave="transition ease-in duration-200"
+       x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+       x-transition:leave-end="opacity-0 translate-y-8 scale-95"
+       class="fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md z-50 rounded-2xl border apple-blur p-5 shadow-2xl transition-colors duration-500"
+       :class="darkMode ? 'bg-[#121214]/90 border-neutral-800 text-white' : 'bg-white/90 border-neutral-200 text-neutral-900'"
+       style="display: none;">
+    <div class="space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="p-2 rounded-lg bg-[#0071e3]/10 text-[#0071e3] pt-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5M8.5 8.5v.01M16 15.5v.01M12 12v.01M11 17v.01M7 14v.01"/></svg>
+        </div>
+        <div class="space-y-1">
+          <h4 class="text-sm font-bold tracking-tight">Telemetry Optimization</h4>
+          <p class="text-xs text-neutral-400 leading-relaxed">
+            We employ localized caching telemetry modules to preserve configuration variable maps instantly across active studio windows.
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center justify-end gap-3 pt-1">
+        <button @click="acceptCookies()" class="bg-[#0071e3] text-white text-[11px] font-bold uppercase tracking-wider px-5 py-2 rounded-md hover:bg-[#0077ed] transition-all cursor-pointer shadow-xs">
+          Acknowledge & Accept
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-[#86868b] dark:text-[#a1a1a6] text-[11px] py-16 px-8 border-t mt-32 transition-colors duration-500"
+          :class="darkMode ? 'bg-[#000000] border-[#1c1c1e]' : 'bg-[#f5f5f7] border-[#d2d2d7]'">
+    <div class="max-w-5xl mx-auto space-y-10">
+      <div class="pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-neutral-500">
+        <p>Copyright © 2026 Novax Studio. All rights reserved.</p>
+        <div class="flex items-center space-x-6">
+          <a href="https://novaximpressum.vercel.app/" target="_blank" class="hover:text-neutral-900 dark:hover:text-white transition-colors underline decoration-neutral-700 underline-offset-4">Imprint</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
